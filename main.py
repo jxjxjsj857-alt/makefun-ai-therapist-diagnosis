@@ -27,4 +27,9 @@ if "Diagnosis:" not in DIAGNOSIS or "chatbot" not in DIAGNOSIS:
 os.makedirs("/output", exist_ok=True)
 with open("/output/entry.txt", "w", encoding="utf-8") as f:
     f.write(DIAGNOSIS)
+# Read it back: the gate scores exactly what is on disk, so confirm the
+# file holds the diagnosis byte for byte before reporting success.
+written = open("/output/entry.txt", encoding="utf-8").read()
+if written != DIAGNOSIS:
+    raise SystemExit("entry.txt does not match the diagnosis")
 print(f"wrote /output/entry.txt ({chars} characters)")
